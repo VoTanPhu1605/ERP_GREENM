@@ -1,0 +1,187 @@
+@import url("https://rsms.me/inter/inter.css");
+@import "../styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-text);
+    background: var(--color-bg);
+  }
+  body {
+    font-size: var(--text-md);
+    line-height: var(--leading-normal);
+  }
+  h1, h2, h3, h4 { letter-spacing: var(--tracking-tight); }
+}
+
+@layer utilities {
+  .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+  .mono { font-family: var(--font-mono); letter-spacing: 0; }
+
+  /* ============== LUXURY UTILITIES ============== */
+
+  /* Mesh gradient backgrounds */
+  .mesh-luxury { background: var(--mesh-luxury), var(--color-surface); }
+  .mesh-emerald { background: var(--mesh-emerald), var(--color-surface); }
+  .mesh-gold { background: var(--mesh-gold), var(--color-surface); }
+
+  /* Glassmorphism — semi-transparent + blur */
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+  }
+  .glass-dark {
+    background: rgba(20, 26, 20, 0.6);
+    backdrop-filter: blur(12px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Gradient text */
+  .text-gradient-brand {
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-luxury {
+    background: linear-gradient(135deg, #15803D 0%, #166534 40%, #92400E 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #D97706 0%, #FCD34D 50%, #D97706 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Animated shimmer sweep — dùng cho banner / button hover */
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.6) 50%,
+      transparent 70%
+    );
+    transform: translateX(-100%);
+    pointer-events: none;
+  }
+  .shimmer:hover::before {
+    animation: shimmer-sweep 1.2s ease-out;
+  }
+  @keyframes shimmer-sweep {
+    to { transform: translateX(100%); }
+  }
+
+  /* Premium top-edge accent (1px gradient line on cards) */
+  .luxury-edge {
+    position: relative;
+  }
+  .luxury-edge::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 16px;
+    right: 16px;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(34, 197, 94, 0.4),
+      rgba(252, 211, 77, 0.3),
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  /* Animated glow ring — pulse subtle */
+  .glow-ring-primary {
+    box-shadow: var(--shadow-glow-primary);
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+  @keyframes glow-pulse {
+    0%, 100% {
+      box-shadow:
+        0 0 0 1px rgba(34, 197, 94, 0.20),
+        0 8px 24px -4px rgba(34, 197, 94, 0.30),
+        0 0 40px -10px rgba(34, 197, 94, 0.25);
+    }
+    50% {
+      box-shadow:
+        0 0 0 1px rgba(34, 197, 94, 0.30),
+        0 8px 24px -4px rgba(34, 197, 94, 0.45),
+        0 0 80px -10px rgba(34, 197, 94, 0.40);
+    }
+  }
+
+  /* Floating particles — decorative dots */
+  .floating-dots::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(252, 211, 77, 0.4) 0px, transparent 1.5px),
+      radial-gradient(circle at 80% 60%, rgba(34, 197, 94, 0.4) 0px, transparent 1.5px),
+      radial-gradient(circle at 50% 80%, rgba(252, 211, 77, 0.3) 0px, transparent 1.2px),
+      radial-gradient(circle at 30% 70%, rgba(22, 163, 74, 0.4) 0px, transparent 1.5px),
+      radial-gradient(circle at 90% 20%, rgba(217, 119, 6, 0.3) 0px, transparent 1.5px);
+    background-size: 200px 200px;
+    pointer-events: none;
+    opacity: 0.7;
+  }
+
+  /* Subtle scale + lift on hover */
+  .lift-hover {
+    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .lift-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-luxury);
+  }
+}
+
+/* ============== ADMIN CONSOLE SCOPE ============== */
+/* Áp dụng CSS vars custom + dark mode overrides chỉ trong .admin-scope */
+.admin-scope {
+  background: var(--admin-content-bg, var(--color-bg-subtle));
+}
+.admin-scope[data-admin-theme="dark"] {
+  --color-bg: var(--admin-content-bg);
+  --color-bg-subtle: var(--admin-content-bg);
+  --color-surface: var(--admin-content-surface);
+  --color-surface-2: rgba(255, 255, 255, 0.04);
+  --color-surface-3: rgba(255, 255, 255, 0.08);
+  --color-text: #F8FAFC;
+  --color-text-secondary: #CBD5E1;
+  --color-text-muted: #94A3B8;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
+  color: #F8FAFC;
+}
+.admin-scope[data-admin-theme="dark"] .text-gradient-luxury {
+  background: linear-gradient(135deg, var(--admin-brand-from, #DC2626) 0%, var(--admin-brand-to, #D97706) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.admin-scope[data-admin-theme="light"] .text-gradient-luxury {
+  background: linear-gradient(135deg, var(--admin-brand-from, #DC2626) 0%, var(--admin-brand-to, #D97706) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
